@@ -639,7 +639,10 @@ class InspectionHTTPAdmissionTests(InspectionFixture):
     def test_actual_installed_managed_npm_launcher_needs_no_child_node_lookup(self):
         if not Path(service.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()):
             self.skipTest("Source diagnostic; installed suite owns actual native package boundary")
-        launcher = Path(__file__).resolve().parents[2] / "node_modules/.bin/codex"
+        launcher = (
+            Path(__file__).resolve().parents[2]
+            / "tools/qualification/native-sandbox/node_modules/.bin/codex"
+        )
         self.assertTrue(launcher.is_file(), "Existing integrity-pinned npm runtime required")
         native = effect_workspace.native_runtime_file(launcher)
         prefix = self.base / "own-managed-npm-runtime"

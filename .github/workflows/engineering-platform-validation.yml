@@ -79,8 +79,7 @@ jobs:
           python3 tools/qualification/build_platform_wheel.py --source-root . --version "$version" --install-python "$(command -v python3)"
       - name: Install integrity-pinned FME sandbox qualification runtime
         run: |
-          npm ci --ignore-scripts
-          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+          bash tools/qualification/install_ci_native_sandbox.sh
           bash tools/qualification/prepare_ci_native_sandbox.sh
       - name: Enforce Engineering Platform coverage contract
         run: |
@@ -158,8 +157,7 @@ jobs:
           python3 tools/qualification/build_platform_wheel.py --source-root . --version "$version" --install-python "$(command -v python3)"
       - name: Install integrity-pinned FME sandbox qualification runtime
         run: |
-          npm ci --ignore-scripts
-          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+          bash tools/qualification/install_ci_native_sandbox.sh
           bash tools/qualification/prepare_ci_native_sandbox.sh
       - name: Qualify native filesystem, network and admission boundaries
         run: |

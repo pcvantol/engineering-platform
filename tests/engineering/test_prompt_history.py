@@ -63,20 +63,23 @@ class PromptHistoryTest(unittest.TestCase):
     def test_projects_only_retained_chat_messages_into_prompt_history(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            now = datetime.now(timezone.utc)
+            recent = (now - timedelta(days=89)).isoformat()
+            expired = (now - timedelta(days=91)).isoformat()
             record_prompt_execution(
                 root,
                 run_id="inbox-chat-count",
                 terminal_state="COMPLETE",
                 prompt_title="Chat count",
-                executed_at="2026-08-15T12:00:00Z",
+                executed_at=now.isoformat(),
             )
             with open_storage(root) as connection:
                 connection.executemany(
                     "INSERT INTO execution_chat_messages(run_id,role,content,model,created_at) "
                     "VALUES(?,?,?,?,?)",
                     (
-                        ("inbox-chat-count", "user", "recent", None, "2026-08-15T12:00:00+00:00"),
-                        ("inbox-chat-count", "assistant", "expired", None, "2000-01-01T00:00:00+00:00"),
+                        ("inbox-chat-count", "user", "recent", None, recent),
+                        ("inbox-chat-count", "assistant", "expired", None, expired),
                     ),
                 )
 
